@@ -1,3 +1,6 @@
+# Copyright (C) 2026  BEARS e.V. and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Material properties
 #
 # Every material, fluid and reactant property used by the solver is defined

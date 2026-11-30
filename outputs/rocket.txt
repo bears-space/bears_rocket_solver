@@ -1,115 +1,113 @@
 90 Explicit Output(s) in 'model'
 
-varname                      val                   units      prom_name                                     
+varname                      val                   units      prom_name
 ---------------------------  --------------------  ---------  ----------------------------------------------
 DesignVars
-  g_non_propulsion_mass      [8.]                  kg         DesignVars.g_non_propulsion_mass              
-  g_engine_dry_mass          [4.]                  kg         DesignVars.g_engine_dry_mass                  
-  g_target_altitude          [3000.]               m          DesignVars.g_target_altitude                  
-  g_target_thrust            [3000.]               N          DesignVars.g_target_thrust                    
-  g_target_chamber_pressure  [30.]                 bar        DesignVars.g_target_chamber_pressure          
-  g_inner_diameter           [0.12]                m          DesignVars.g_inner_diameter                   
-  g_outer_diameter           [0.125]               m          DesignVars.g_outer_diameter                   
-  g_ref_outer_diameter       [0.125]               m          DesignVars.g_ref_outer_diameter               
-  tank_pressure              [70.]                 bar        DesignVars.tank_pressure                      
-  tank_safety_factor         [3.]                  None       DesignVars.tank_safety_factor                 
-  tank_ullage_fraction       [0.1]                 None       DesignVars.tank_ullage_fraction               
-  tank_boss_len_fwd          [0.015]               m          DesignVars.tank_boss_len_fwd                  
-  tank_boss_len_aft          [0.019]               m          DesignVars.tank_boss_len_aft                  
-  tank_vapor_pressure        [6308000.]            Pa         DesignVars.tank_vapor_pressure                
-  press_pressure             [200.]                bar        DesignVars.press_pressure                     
-  press_safety_factor        [3.]                  None       DesignVars.press_safety_factor                
-  press_boss_len_fwd         [0.015]               m          DesignVars.press_boss_len_fwd                 
-  press_boss_len_aft         [0.015]               m          DesignVars.press_boss_len_aft                 
-  press_reg_margin           [20.]                 bar        DesignVars.press_reg_margin                   
-  press_ambient_temp         [30.]                 degC       DesignVars.press_ambient_temp                 
-  injector_cd                [0.25]                None       DesignVars.injector_cd                        
-  fuel_port_diam             [0.05]                m          DesignVars.fuel_port_diam                     
-  fuel_reg_exponent          [0.5]                 None       DesignVars.fuel_reg_exponent                  
-  fuel_reg_ref               [0.0001]              m/s        DesignVars.fuel_reg_ref                       
-  fuel_oxy_mass_flux_ref     [1.]                  kg/m**2/s  DesignVars.fuel_oxy_mass_flux_ref             
-  nozzle_exit_diam           [0.09]                m          DesignVars.nozzle_exit_diam                   
-  conical_nozzle_half_angle  [15.]                 deg        DesignVars.conical_nozzle_half_angle          
+  g_non_propulsion_mass      [8.]                  kg         DesignVars.g_non_propulsion_mass
+  g_engine_dry_mass          [4.]                  kg         DesignVars.g_engine_dry_mass
+  g_target_altitude          [3000.]               m          DesignVars.g_target_altitude
+  g_target_thrust            [3000.]               N          DesignVars.g_target_thrust
+  g_target_chamber_pressure  [30.]                 bar        DesignVars.g_target_chamber_pressure
+  g_inner_diameter           [0.12]                m          DesignVars.g_inner_diameter
+  g_outer_diameter           [0.125]               m          DesignVars.g_outer_diameter
+  g_ref_outer_diameter       [0.125]               m          DesignVars.g_ref_outer_diameter
+  tank_pressure              [70.]                 bar        DesignVars.tank_pressure
+  tank_safety_factor         [3.]                  None       DesignVars.tank_safety_factor
+  tank_ullage_fraction       [0.1]                 None       DesignVars.tank_ullage_fraction
+  tank_boss_len_fwd          [0.015]               m          DesignVars.tank_boss_len_fwd
+  tank_boss_len_aft          [0.019]               m          DesignVars.tank_boss_len_aft
+  tank_vapor_pressure        [6308000.]            Pa         DesignVars.tank_vapor_pressure
+  press_pressure             [200.]                bar        DesignVars.press_pressure
+  press_safety_factor        [3.]                  None       DesignVars.press_safety_factor
+  press_boss_len_fwd         [0.015]               m          DesignVars.press_boss_len_fwd
+  press_boss_len_aft         [0.015]               m          DesignVars.press_boss_len_aft
+  press_reg_margin           [20.]                 bar        DesignVars.press_reg_margin
+  press_ambient_temp         [30.]                 degC       DesignVars.press_ambient_temp
+  injector_cd                [0.25]                None       DesignVars.injector_cd
+  fuel_port_diam             [0.05]                m          DesignVars.fuel_port_diam
+  fuel_reg_exponent          [0.5]                 None       DesignVars.fuel_reg_exponent
+  fuel_reg_ref               [0.0001]              m/s        DesignVars.fuel_reg_ref
+  fuel_oxy_mass_flux_ref     [1.]                  kg/m**2/s  DesignVars.fuel_oxy_mass_flux_ref
+  nozzle_exit_diam           [0.09]                m          DesignVars.nozzle_exit_diam
+  conical_nozzle_half_angle  [15.]                 deg        DesignVars.conical_nozzle_half_angle
 EfficiencyVars
-  eta_combustion             [0.88]                None       EfficiencyVars.eta_combustion                 
-  eta_trajectory             [0.92]                None       EfficiencyVars.eta_trajectory                 
-  eta_propellant             [0.92]                None       EfficiencyVars.eta_propellant                 
-  eta_regression             [0.6]                 None       EfficiencyVars.eta_regression                 
-  eta_nozzle_friction        [0.95]                None       EfficiencyVars.eta_nozzle_friction            
+  eta_combustion             [0.88]                None       EfficiencyVars.eta_combustion
+  eta_trajectory             [0.92]                None       EfficiencyVars.eta_trajectory
+  eta_propellant             [0.92]                None       EfficiencyVars.eta_propellant
+  eta_regression             [0.6]                 None       EfficiencyVars.eta_regression
+  eta_nozzle_friction        [0.95]                None       EfficiencyVars.eta_nozzle_friction
 OptimizationVars
-  o_propellant_mass          [3.53937413]          kg         OptimizationVars.o_propellant_mass            
-  o_mixture_ratio            [8.22267664]          None       OptimizationVars.o_mixture_ratio              
-  o_injector_area            [7.61104849e-05]      m**2       OptimizationVars.o_injector_area              
-  o_nozzle_throat_area       [0.00073516]          m**2       OptimizationVars.o_nozzle_throat_area         
+  o_propellant_mass          [3.53937413]          kg         OptimizationVars.o_propellant_mass
+  o_mixture_ratio            [8.22267664]          None       OptimizationVars.o_mixture_ratio
+  o_injector_area            [7.61104849e-05]      m**2       OptimizationVars.o_injector_area
+  o_nozzle_throat_area       [0.00073516]          m**2       OptimizationVars.o_nozzle_throat_area
 Propulsion
   PropSplit
-    m_ox                     [3.15560549]          kg         Propulsion.PropSplit.m_ox                     
-    m_fuel                   [0.38376865]          kg         Propulsion.PropSplit.m_fuel                   
+    m_ox                     [3.15560549]          kg         Propulsion.PropSplit.m_ox
+    m_fuel                   [0.38376865]          kg         Propulsion.PropSplit.m_fuel
   OxidizerTank
-    t_layers                 [0.001  , 0.00121]    m          Propulsion.OxidizerTank.t_layers              
-    m_layers                 [0.489265, 0.347063]  kg         Propulsion.OxidizerTank.m_layers              
-    t_wall                   [0.00220973]          m          Propulsion.tank_wall_thickness                
-    l_tank                   [0.50084795]          m          Propulsion.tank_length                        
-    v_internal               [0.00509552]          m**3       Propulsion.tank_volume                        
-    v_fluid                  [0.00458597]          m**3       Propulsion.OxidizerTank.v_fluid               
-    m_tank_dry               [0.83632742]          kg         Propulsion.tank_dry_mass                      
+    t_layers                 [0.001  , 0.00121]    m          Propulsion.OxidizerTank.t_layers
+    m_layers                 [0.489265, 0.347063]  kg         Propulsion.OxidizerTank.m_layers
+    t_wall                   [0.00220973]          m          Propulsion.tank_wall_thickness
+    l_tank                   [0.50084795]          m          Propulsion.tank_length
+    v_internal               [0.00509552]          m**3       Propulsion.tank_volume
+    v_fluid                  [0.00458597]          m**3       Propulsion.OxidizerTank.v_fluid
+    m_tank_dry               [0.83632742]          kg         Propulsion.tank_dry_mass
   PressurantTank
-    t_layers                 [0.001   , 0.004055]  m          Propulsion.PressurantTank.t_layers            
-    m_layers                 [0.616867, 1.506813]  kg         Propulsion.PressurantTank.m_layers            
-    t_wall                   [0.00505462]          m          Propulsion.press_wall_thickness               
-    l_tank                   [0.65027201]          m          Propulsion.press_length                       
-    v_internal               [0.00622665]          m**3       Propulsion.press_volume                       
-    v_fluid                  [0.00622665]          m**3       Propulsion.PressurantTank.v_fluid             
-    m_tank_dry               [2.12368051]          kg         Propulsion.press_dry_mass                     
-    m_press                  [1.30698633]          kg         Propulsion.press_press_mass                   
-    rho_press                [209.90190217]        kg/m**3    Propulsion.press_press_density                
-    m_pad                    [0.00391894]          kg         Propulsion.PressurantTank.m_pad               
-    m_burn                   [0.42649125]          kg         Propulsion.PressurantTank.m_burn              
-    f_delivered              [0.36224649]          None       Propulsion.PressurantTank.f_delivered         
+    t_layers                 [0.001   , 0.004055]  m          Propulsion.PressurantTank.t_layers
+    m_layers                 [0.616867, 1.506813]  kg         Propulsion.PressurantTank.m_layers
+    t_wall                   [0.00505462]          m          Propulsion.press_wall_thickness
+    l_tank                   [0.65027201]          m          Propulsion.press_length
+    v_internal               [0.00622665]          m**3       Propulsion.press_volume
+    v_fluid                  [0.00622665]          m**3       Propulsion.PressurantTank.v_fluid
+    m_tank_dry               [2.12368051]          kg         Propulsion.press_dry_mass
+    m_press                  [1.30698633]          kg         Propulsion.press_press_mass
+    rho_press                [209.90190217]        kg/m**3    Propulsion.press_press_density
+    m_pad                    [0.00391894]          kg         Propulsion.PressurantTank.m_pad
+    m_burn                   [0.42649125]          kg         Propulsion.PressurantTank.m_burn
+    f_delivered              [0.36224649]          None       Propulsion.PressurantTank.f_delivered
   HybridEngine
     Injector
-      mdot_ox                [1.41174179]          kg/s       Propulsion.HybridEngine.engine_mdot_ox        
-      delta_p                [3999999.99134224]    Pa         Propulsion.injector_delta_p                   
+      mdot_ox                [1.41174179]          kg/s       Propulsion.HybridEngine.engine_mdot_ox
+      delta_p                [3999999.99134224]    Pa         Propulsion.injector_delta_p
     Fuel
-      r_dot                  [0.00160884]          m/s        Propulsion.fuel_regression_rate               
-      length                 [0.73688599]          m          Propulsion.fuel_length                        
-      grain_diam             [0.05673831]          m          Propulsion.fuel_grain_diam                    
-      mdot_fuel              [0.17168884]          kg/s       Propulsion.HybridEngine.engine_mdot_fuel      
-      mixture_ratio_init     [8.22267664]          None       Propulsion.prop_mixture_ratio_init            
-      mixture_ratio_final    [8.22267664]          None       Propulsion.prop_mixture_ratio_final           
+      r_dot                  [0.00160884]          m/s        Propulsion.fuel_regression_rate
+      length                 [0.73688599]          m          Propulsion.fuel_length
+      grain_diam             [0.05673831]          m          Propulsion.fuel_grain_diam
+      mdot_fuel              [0.17168884]          kg/s       Propulsion.HybridEngine.engine_mdot_fuel
+      mixture_ratio_init     [8.22267664]          None       Propulsion.prop_mixture_ratio_init
+      mixture_ratio_final    [8.22267664]          None       Propulsion.prop_mixture_ratio_final
     NozzleGeometry
-      a_exit                 [0.00636173]          m**2       Propulsion.nozzle_exit_area                   
-      expansion_ratio        [8.65355841]          None       Propulsion.nozzle_expansion_ratio             
-      length                 [0.11085194]          m          Propulsion.nozzle_length                      
+      a_exit                 [0.00636173]          m**2       Propulsion.nozzle_exit_area
+      expansion_ratio        [8.65355841]          None       Propulsion.nozzle_expansion_ratio
+      length                 [0.11085194]          m          Propulsion.nozzle_length
     Chemistry
-      isp                    [206.89060548]        s          Propulsion.HybridEngine.engine_chem_isp       
-      t_chamber              [3286.55440091]       degK       Propulsion.prop_chamber_temp                  
-      gamma                  [1.14613776]          None       Propulsion.HybridEngine.engine_gamma          
-      molar_mass             [0.0268094]           kg/mol     Propulsion.HybridEngine.engine_molar_mass     
+      isp                    [206.89060548]        s          Propulsion.HybridEngine.engine_chem_isp
+      t_chamber              [3286.55440091]       degK       Propulsion.prop_chamber_temp
+      gamma                  [1.14613776]          None       Propulsion.HybridEngine.engine_gamma
+      molar_mass             [0.0268094]           kg/mol     Propulsion.HybridEngine.engine_molar_mass
     Nozzle
-      mach_exit              [3.0393355]           None       Propulsion.nozzle_exit_mach                   
-      cstar                  [1392.84371074]       m/s        Propulsion.HybridEngine.engine_cstar          
-      p_chamber              [3000000.00865776]    Pa         Propulsion.prop_chamber_pressure              
+      mach_exit              [3.0393355]           None       Propulsion.nozzle_exit_mach
+      cstar                  [1392.84371074]       m/s        Propulsion.HybridEngine.engine_cstar
+      p_chamber              [3000000.00865776]    Pa         Propulsion.prop_chamber_pressure
       p_throat               [1725493.48927706]    Pa         Propulsion.HybridEngine.nozzle_throat_pressure
-      t_throat               [3062.7618248]        degK       Propulsion.HybridEngine.nozzle_throat_temp    
-      p_exit                 [52510.86550194]      Pa         Propulsion.HybridEngine.nozzle_exit_pressure  
-      mdot_prop              [1.58343062]          kg/s       Propulsion.HybridEngine.engine_mdot_prop      
-      thrust                 [2999.99978254]       N          Propulsion.prop_thrust                        
-      isp_delivered          [193.19750265]        s          Propulsion.prop_isp                           
-      eta_nozzle             [0.93381477]          None       Propulsion.HybridEngine.nozzle_efficiency     
+      t_throat               [3062.7618248]        degK       Propulsion.HybridEngine.nozzle_throat_temp
+      p_exit                 [52510.86550194]      Pa         Propulsion.HybridEngine.nozzle_exit_pressure
+      mdot_prop              [1.58343062]          kg/s       Propulsion.HybridEngine.engine_mdot_prop
+      thrust                 [2999.99978254]       N          Propulsion.prop_thrust
+      isp_delivered          [193.19750265]        s          Propulsion.prop_isp
+      eta_nozzle             [0.93381477]          None       Propulsion.HybridEngine.nozzle_efficiency
 Mass
-  structural_mass            [14.96000793]         kg         Mass.structural_mass                          
-  prop_loaded_mass           [3.8471458]           kg         Mass.prop_loaded_mass                         
-  residual_mass              [0.30777166]          kg         Mass.residual_mass                            
-  dry_mass                   [15.26777959]         kg         Mass.dry_mass                                 
-  initial_mass               [20.11414005]         kg         Mass.initial_mass                             
+  structural_mass            [14.96000793]         kg         Mass.structural_mass
+  prop_loaded_mass           [3.8471458]           kg         Mass.prop_loaded_mass
+  residual_mass              [0.30777166]          kg         Mass.residual_mass
+  dry_mass                   [15.26777959]         kg         Mass.dry_mass
+  initial_mass               [20.11414005]         kg         Mass.initial_mass
 EngineFit
-  grain_margin               [0.06326169]          m          EngineFit.grain_margin                        
+  grain_margin               [0.06326169]          m          EngineFit.grain_margin
 Trajectory
-  apogee                     [3260.86946398]       m          apogee                                        
-  burn_time                  [2.23525684]          s          burn_time                                     
+  apogee                     [3260.86946398]       m          apogee
+  burn_time                  [2.23525684]          s          burn_time
 
 
 0 Implicit Output(s) in 'model'
-
-

@@ -29,7 +29,7 @@ its target apogee with the least propellant.
 5. **Make invalid states impossible.** Design your types so that the only
    values the compiler or constructor will accept are valid ones, which moves
    checks out of scattered runtime `if` statements and into the structure of
-   the data itself. 
+   the data itself.
 6. **Keep components differentiable.** Partials are computed by complex step,
    so component code must accept complex inputs (no `float()` casts, no
    branching on values without handling the complex case).
