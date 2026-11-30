@@ -1,5 +1,8 @@
 # BEARS Rocket Solver
 
+[![pre-commit](https://github.com/bears-space/bears_rocket_solver/actions/workflows/pre-commit.yaml/badge.svg)](https://github.com/bears-space/bears_rocket_solver/actions/workflows/pre-commit.yaml)
+[![Ruff](https://github.com/bears-space/bears_rocket_solver/actions/workflows/ruff.yaml/badge.svg)](https://github.com/bears-space/bears_rocket_solver/actions/workflows/ruff.yaml)
+
 Multidisciplinary design optimization of a hybrid (paraffin/ABS + N2O) sounding
 rocket, built on [OpenMDAO](https://openmdao.org/). The solver sizes the
 propellant load, mixture ratio, injector and nozzle throat so the rocket reaches
