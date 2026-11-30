@@ -1,3 +1,6 @@
+# Copyright (C) 2026  BEARS e.V. and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 [build-system]
 requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
@@ -23,6 +26,7 @@ authors = [
 verification = [
     "graphviz>=0.21",
     "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
     "pydot>=4.0.1",
     "scipy-stubs>=1.17.1.5",
 ]
@@ -31,6 +35,7 @@ verification = [
 dev = [
     "graphviz>=0.21",
     "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
     "pydot>=4.0.1",
     "scipy-stubs>=1.17.1.5",
 ]
