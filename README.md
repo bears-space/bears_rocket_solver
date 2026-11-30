@@ -29,7 +29,7 @@ its target apogee with the least propellant.
 5. **Make invalid states impossible.** Design your types so that the only
    values the compiler or constructor will accept are valid ones, which moves
    checks out of scattered runtime `if` statements and into the structure of
-   the data itself. 
+   the data itself.
 6. **Keep components differentiable.** Partials are computed by complex step,
    so component code must accept complex inputs (no `float()` casts, no
    branching on values without handling the complex case).
@@ -40,18 +40,23 @@ its target apogee with the least propellant.
 
 ## Running the solver
 
-Requires Python 3.11+. Graph output additionally needs the system
-[Graphviz][gvz] install (`dot` on the `PATH`).
-[gvz]: https://graphviz.org/
+Uses `uv` (<https://docs.astral.sh/uv/>) for Python version, dependency and environment management. Graph output may additionally need a system installation of Graphviz (<https://graphviz.org/>) with `dot` on the `PATH`.
 
-```powershell
-python -m venv env
-.\env\Scripts\Activate.ps1      # Windows, or
-source env/bin/activate         # Linux/Mac
+```sh
+# RECOMMENDED setup and usage via uv
+uv sync --dev                   # Update venv, dependencies and Python version
+uv run pre-commit install       # Setup pre-commit hooks
+uv run solver.py                # Optimize and write the outputs, or
+uv run solver.py --sweep        # Run an airframe diameter sweep
+
+# ALTERNATIVE manual setup via pip/venv
+python -m venv .venv            # Create venv
+.\.venv\Scripts\Activate.ps1    # WINDOWS venv activation
+source .venv/bin/activate       # LINUX/MAC venv activation
+pip install --upgrade pip       # Update pip
 pip install .                   # Install required dependencies
-pip install .[verification]     # Optional: MyPy
-pip install .[visualization]    # Optional: pydot, GraphViz
-
+pip install .[verification]     # Install dev and optional dependencies
+pre-commit install              # Setup pre-commit hooks
 python solver.py                # Optimize and write the outputs, or
 python solver.py --sweep        # Run an airframe diameter sweep
 ```
