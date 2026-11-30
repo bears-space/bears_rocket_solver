@@ -40,20 +40,14 @@ its target apogee with the least propellant.
 
 ## Running the solver
 
-Requires Python 3.11+. Graph output additionally needs the system
-[Graphviz][gvz] install (`dot` on the `PATH`).
-[gvz]: https://graphviz.org/
+Uses `uv` (<https://docs.astral.sh/uv/>) for Python version, dependency and environment management. Graph output may additionally need a system installation of Graphviz (<https://graphviz.org/>) with `dot` on the `PATH`.
 
-```powershell
-python -m venv env
-.\env\Scripts\Activate.ps1      # Windows, or
-source env/bin/activate         # Linux/Mac
-pip install .                   # Install required dependencies
-pip install .[verification]     # Optional: MyPy
-pip install .[visualization]    # Optional: pydot, GraphViz
+```sh
+uv sync --dev                   # Update dependencies
+uv run pre-commit install       # Setup pre-commit hooks
 
-python solver.py                # Optimize and write the outputs, or
-python solver.py --sweep        # Run an airframe diameter sweep
+uv run solver.py                # Optimize and write the outputs, or
+uv run solver.py --sweep        # Run an airframe diameter sweep
 ```
 
 Results are printed to the terminal, all model variables are written to
