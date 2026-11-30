@@ -17,6 +17,7 @@ dependencies = [
     "rocketcea>=1.2.3",
     "coolprop>=8.1.0",
     "isacalc>=1.3.4",
+    "rocketpal",
 ]
 authors = [
 	{ name = "Andrii Kozytskyi", email = "kozytskyi.andrii.d@gmail.com" }
@@ -29,6 +30,9 @@ verification = [
 	"graphviz",
 	"scipy-stubs",
 ]
+
+[tool.uv.sources]
+rocketpal = { git = "https://github.com/bears-space/rocketpal", branch="main" }
 
 [tool.setuptools.packages.find]
 where   = ["."]
