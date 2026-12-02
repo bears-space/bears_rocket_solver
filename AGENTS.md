@@ -135,18 +135,28 @@ The code holds no physical or design numbers of its own. Each input file maps
      untracked scratch directory instead of editing tracked files directly.
 
 2. **Scripting and testing**
-   - Run scripts with the project virtual environment (`env/bin/python` on
-     Linux/macOS, `env\Scripts\python.exe` on Windows).
+   - Use `uv` for dependency management and application execution.
+   - Run setup and updates with `uv sync --dev`.
+   - Run the application with `uv run solver.py` (and
+     `uv run solver.py --sweep` when geometry, mass, or drag change).
    - Encapsulate multi-step validation or shell logic in standalone `.py`
      files; never wrap Python code inside inline Bash strings.
    - Always route RocketCEA scratch files into a working directory via
      `BEARS_Chem.set_work_dir("work/RocketCEA")` (or a temporary folder) so
      `*_out` directories never pollute the repository root.
-   - Validate code changes by running `python solver.py` (and
-     `python solver.py --sweep` when geometry, mass, or drag change) and
-     verifying that `prob.verify()` passes without errors.
+   - Respect pre-commit and Ruff checks. Run them after Python or TOML changes
+     with `uv run pre-commit run --all-files` and `uv run ruff check .`.
+   - Verify that `prob.verify()` passes without errors after solver changes.
 
-3. **Repository hygiene**
+3. **License headers**
+   - Use the license header in `license_header.txt` for every new Python,
+     TOML, shell, or PowerShell source file.
+   - Preserve the SPDX license header in existing source files.
+
+4. **Repository hygiene**
    - Keep temporary scratch files, prototypes, and agent working directories
      (`.gemini/`, `.claude/`) untracked; never commit them.
    - Update `AI_DISCLOSURE.md` when introducing a new AI model or provider.
+   - Use an `Assisted-by` tag in every commit message created with AI
+     assistance. Name the assistant and model, for example
+     `Assisted-by: Copilot:mai-code-flash-2` or `Assisted-by: qwen3.5:27b`.
