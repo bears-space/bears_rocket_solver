@@ -1,3 +1,6 @@
+# Copyright (C) 2026  BEARS e.V. and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Rocket design inputs
 #
 # Every design choice, target and bound the solver uses is defined here.

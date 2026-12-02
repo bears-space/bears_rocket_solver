@@ -1,24 +1,24 @@
-from .constants  import CONSTANTS
-from .types      import DiffFloat, clamp_nonneg
-from .validation import ConfigValidationError
-
-from .materials import (
-	Air,
-	Gas,
-	Material,
-	MetalLayer,
-	CompositeLayer,
-	Wall,
-	Species,
-	Propellants,
-	Materials,
-	load_materials,
-)
+# Copyright (C) 2026  BEARS e.V. and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
 
 from .checks import ChecksConfig, load_checks
-
-from .rocket import (
-	AerodynamicsConfig,
-	RocketConfig,
-	load_rocket_inputs,
+from .constants import CONSTANTS
+from .materials import (
+    Air,
+    CompositeLayer,
+    Gas,
+    Material,
+    Materials,
+    MetalLayer,
+    Propellants,
+    Species,
+    Wall,
+    load_materials,
 )
+from .rocket import (
+    AerodynamicsConfig,
+    RocketConfig,
+    load_rocket_inputs,
+)
+from .types import DiffFloat, clamp_nonneg
+from .validation import ConfigValidationError
