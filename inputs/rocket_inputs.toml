@@ -63,9 +63,36 @@ oxy_mass_flux_ref_kgm2s = 1.0
 
 [fuel.port]
 # Port shape: "circular", "star", "wagon_wheel" or "helical_star"
+# Uncomment one block below and comment out the active keys to switch shapes
 shape       = "circular"
-# Initial diameter of the fuel grain port [m]
-port_diam_m = 0.05
+port_diam_m = 0.05  # Initial diameter of the fuel grain port [m]
+
+# shape     = "star"
+# n_points  = 6      # Number of symmetric star points [-]
+# l_s_m     = 0.016  # Axis to valley-fillet center distance [m]
+# eps       = 0.80   # Angular spoke fraction of half-sector [-]
+# theta_deg = 60.0   # Full star-point opening angle [deg]
+# r_1_m     = 0.005  # Initial outer valley-fillet radius [m]
+# r_3_m     = 0.001  # Initial star-tip fillet radius [m]
+
+# shape     = "wagon_wheel"
+# n_points  = 5      # Number of symmetric spokes [-]
+# l_s_m     = 0.022  # Axis to valley-fillet center distance [m]
+# h_m       = 0.005  # Parallel spoke-flank skeleton length [m]
+# eps       = 0.625  # Angular spoke fraction of half-sector [-]
+# theta_deg = 40.0   # Full spoke-tip opening angle [deg]
+# r_1_m     = 0.005  # Initial outer valley-fillet radius [m]
+# r_2_m     = 0.001  # Initial spoke-shoulder fillet radius [m]
+# r_3_m     = 0.001  # Initial spoke-tip fillet radius [m]
+
+# shape     = "helical_star"
+# n_points  = 6      # Number of symmetric star points [-]
+# l_s_m     = 0.016  # Axis to valley-fillet center distance [m]
+# eps       = 0.80   # Angular spoke fraction of half-sector [-]
+# theta_deg = 60.0   # Full star-point opening angle [deg]
+# r_1_m     = 0.005  # Initial outer valley-fillet radius [m]
+# r_3_m     = 0.001  # Initial star-tip fillet radius [m]
+# n_twists  = 1.0    # Full helical turns over the grain length [-]
 
 [nozzle]
 # Fixed exit diameter, the expansion ratio A_exit / A_throat follows from it [m]
