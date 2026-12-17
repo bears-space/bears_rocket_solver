@@ -1,4 +1,4 @@
-90 Explicit Output(s) in 'model'
+93 Explicit Output(s) in 'model'
 
 varname                      val                   units      prom_name                                     
 ---------------------------  --------------------  ---------  ----------------------------------------------
@@ -24,7 +24,6 @@ DesignVars
   press_reg_margin           [20.]                 bar        DesignVars.press_reg_margin                   
   press_ambient_temp         [30.]                 degC       DesignVars.press_ambient_temp                 
   injector_cd                [0.25]                None       DesignVars.injector_cd                        
-  fuel_port_diam             [0.05]                m          DesignVars.fuel_port_diam                     
   fuel_reg_exponent          [0.5]                 None       DesignVars.fuel_reg_exponent                  
   fuel_reg_ref               [0.0001]              m/s        DesignVars.fuel_reg_ref                       
   fuel_oxy_mass_flux_ref     [1.]                  kg/m**2/s  DesignVars.fuel_oxy_mass_flux_ref             
@@ -77,6 +76,10 @@ Propulsion
       mdot_fuel              [0.17168884]          kg/s       Propulsion.HybridEngine.engine_mdot_fuel      
       mixture_ratio_init     [8.22267664]          None       Propulsion.prop_mixture_ratio_init            
       mixture_ratio_final    [8.22267664]          None       Propulsion.prop_mixture_ratio_final           
+      web_burned             [0.00336916]          m          Propulsion.fuel_web_burned                    
+      sliver_area            [0.]                  m**2       Propulsion.fuel_sliver_area                   
+      vol_efficiency         [1.]                  None       Propulsion.fuel_vol_efficiency                
+      hydraulic_diam_init    [0.05]                m          Propulsion.fuel_hydraulic_diam_init           
     NozzleGeometry
       a_exit                 [0.00636173]          m**2       Propulsion.nozzle_exit_area                   
       expansion_ratio        [8.65355841]          None       Propulsion.nozzle_expansion_ratio             

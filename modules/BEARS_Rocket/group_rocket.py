@@ -147,8 +147,6 @@ class RocketGroup(Group):
 		# - Engine
 		# Injector discharge coefficient [-]
 		ivc.add_output("injector_cd",       val=cfg.cfg_injector.cd)
-		# Initial port diameter [m]
-		ivc.add_output("fuel_port_diam",    val=fu.port_diam_m, units="m")
 		# Regression law exponent [-]
 		ivc.add_output("fuel_reg_exponent", val=fu.reg_exponent)
 		# Regression rate at the reference flux [m/s]
@@ -216,6 +214,7 @@ class RocketGroup(Group):
 				press_wall   = self.options["press_wall"],
 				press_gas    = self.options["press_gas"],
 				press_thermo = self.options["press_thermo"],
+				port         = fu.port,
 			),
 		)
 
@@ -268,7 +267,6 @@ class RocketGroup(Group):
 			("DesignVars.press_reg_margin",   "Propulsion.press_reg_margin"),
 			("DesignVars.press_ambient_temp", "Propulsion.press_ambient_temp"),
 			# - Fuel
-			("DesignVars.fuel_port_diam",    "Propulsion.fuel_port_diam"),
 			("DesignVars.fuel_reg_exponent", "Propulsion.fuel_reg_exponent"),
 			("DesignVars.fuel_reg_ref",      "Propulsion.fuel_reg_ref"),
 			(

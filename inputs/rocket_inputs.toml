@@ -54,14 +54,18 @@ ambient_temp_c    = 30.0         # Bottle temperature at fill [degC]
 cd = 0.25 # Discharge coefficient of the injector orifices [-]
 
 [fuel]
-# Initial diameter of the fuel grain port [m]
-port_diam_m             = 0.05
 # Exponent of the regression law r = a * (G_ox / G_ref)^n [-]
 reg_exponent            = 0.5
 # Regression rate a at the reference oxidizer flux [m/s]
 reg_ref_ms              = 0.0001
 # Reference oxidizer mass flux G_ref [kg/(m^2*s)]
 oxy_mass_flux_ref_kgm2s = 1.0
+
+[fuel.port]
+# Port shape: "circular", "star", "wagon_wheel" or "helical_star"
+shape       = "circular"
+# Initial diameter of the fuel grain port [m]
+port_diam_m = 0.05
 
 [nozzle]
 # Fixed exit diameter, the expansion ratio A_exit / A_throat follows from it [m]

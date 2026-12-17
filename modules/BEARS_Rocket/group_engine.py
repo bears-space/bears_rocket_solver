@@ -6,7 +6,7 @@ from openmdao.api import Group
 from ..BEARS_Chem import BEARS_Chem
 
 from .comp_injector import InjectorComponent
-from .comp_fuel     import FuelComponent
+from .comp_fuel     import PORT_TYPES, FuelComponent
 from .comp_chem     import ChemComponent
 from .comp_nozzle   import NozzleGeometryComponent, NozzleComponent
 #endregion
@@ -23,6 +23,8 @@ class HybridEngineGroup(Group):
 	def initialize(self):
 		# Chemistry of the propellant combination
 		self.options.declare("chem", types=BEARS_Chem)
+		# Fuel grain port geometry
+		self.options.declare("port", types=PORT_TYPES)
 
 	def setup(self):
 		chem = self.options["chem"]
@@ -44,11 +46,13 @@ class HybridEngineGroup(Group):
 
 		self.add_subsystem(
 			"Fuel",
-			FuelComponent(rho_fuel=chem.rho_fuel),
+			FuelComponent(
+				rho_fuel = chem.rho_fuel,
+				port     = self.options["port"],
+			),
 			promotes_inputs=[
 				("m_prop_i",      "engine_prop_mass_init"),
 				("mixture_ratio", "engine_mixture_ratio"),
-				("port_diam",     "fuel_port_diam"),
 				("n_reg",         "fuel_reg_exponent"),
 				("reg_ref",       "fuel_reg_ref"),
 				("g_ox_ref",      "fuel_oxy_mass_flux_ref"),
@@ -61,6 +65,10 @@ class HybridEngineGroup(Group):
 				("mdot_fuel",           "engine_mdot_fuel"),
 				("mixture_ratio_init",  "engine_mixture_ratio_init"),
 				("mixture_ratio_final", "engine_mixture_ratio_final"),
+				("web_burned",          "fuel_web_burned"),
+				("sliver_area",         "fuel_sliver_area"),
+				("vol_efficiency",      "fuel_vol_efficiency"),
+				("hydraulic_diam_init", "fuel_hydraulic_diam_init"),
 			],
 		)
 

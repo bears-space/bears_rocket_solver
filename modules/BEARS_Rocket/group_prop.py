@@ -5,6 +5,7 @@ from ..BEARS_Chem   import BEARS_Chem
 from ..BEARS_Thermo import PressurantThermoModel
 from ..Config       import Gas, Wall
 
+from .comp_fuel       import PORT_TYPES
 from .comp_split      import PropellantSplitComponent
 from .comp_tank_oxy   import OxidizerTankComponent
 from .comp_tank_press import PressurantTankComponent
@@ -25,6 +26,8 @@ class PropulsionGroup(Group):
 		self.options.declare("press_gas",    types=Gas)
 		# Pressurant blowdown model
 		self.options.declare("press_thermo", types=PressurantThermoModel)
+		# Fuel grain port geometry
+		self.options.declare("port",         types=PORT_TYPES)
 
 	def setup(self):
 		chem = self.options["chem"]
@@ -92,14 +95,13 @@ class PropulsionGroup(Group):
 
 		self.add_subsystem(
 			"HybridEngine",
-			HybridEngineGroup(chem=chem),
+			HybridEngineGroup(chem=chem, port=self.options["port"]),
 			promotes_inputs=[
 				("engine_feed_pressure",      "tank_pressure"),
 				("engine_prop_mass_init",     "prop_prop_mass_init"),
 				("engine_mixture_ratio",      "prop_mixture_ratio"),
 				("injector_area",             "injector_area"),
 				("injector_cd",               "injector_cd"),
-				("fuel_port_diam",            "fuel_port_diam"),
 				("fuel_reg_exponent",         "fuel_reg_exponent"),
 				("fuel_reg_ref",              "fuel_reg_ref"),
 				("fuel_oxy_mass_flux_ref",    "fuel_oxy_mass_flux_ref"),
@@ -125,6 +127,10 @@ class PropulsionGroup(Group):
 				("fuel_length",                "fuel_length"),
 				("fuel_grain_diam",            "fuel_grain_diam"),
 				("fuel_regression_rate",       "fuel_regression_rate"),
+				("fuel_web_burned",            "fuel_web_burned"),
+				("fuel_sliver_area",           "fuel_sliver_area"),
+				("fuel_vol_efficiency",        "fuel_vol_efficiency"),
+				("fuel_hydraulic_diam_init",   "fuel_hydraulic_diam_init"),
 			],
 		)
 		#endregion

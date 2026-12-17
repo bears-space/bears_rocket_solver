@@ -14,6 +14,7 @@ from typing      import Any, TypeVar, cast
 import tomllib
 
 from .constants  import CONSTANTS, INPUTS_DIR
+from .port       import PortGeometry, load_port_geometry
 from .validation import build, check_keys, require, require_positive
 #endregion
 
@@ -157,8 +158,8 @@ class InjectorConfig:
 
 @dataclass(frozen=True)
 class FuelConfig:
-	# Initial fuel grain port diameter [m]
-	port_diam_m             : float
+	# Port cross-section geometry (`CircularPort`, `StarPort`, etc.)
+	port                    : PortGeometry
 	# Exponent n of the regression law r = a * (G_ox / G_ref)^n [-]
 	reg_exponent            : float
 	# Regression rate a at the reference oxidizer flux [m/s]
@@ -169,7 +170,6 @@ class FuelConfig:
 	def __post_init__(self) -> None:
 		require_positive(
 			self,
-			"port_diam_m",
 			"reg_exponent",
 			"reg_ref_ms",
 			"oxy_mass_flux_ref_kgm2s",
@@ -348,6 +348,13 @@ SECTIONS: dict[str, tuple[str, type[Any]]] = {
 }
 
 def _load_section(name: str, cls: type[T], table: dict[str, Any]) -> T:
+	if cls is FuelConfig:
+		req = {f.name for f in fields(cast(Any, cls))}
+		check_keys(table, name, req)
+		port = load_port_geometry(table["port"], f"{name}.port")
+		rest = {k: v for k, v in table.items() if k != "port"}
+		return cast(T, FuelConfig(port=port, **rest))
+
 	if cls is OptimizationConfig:
 		req = {f.name for f in fields(cast(Any, cls))}
 		check_keys(table, name, req)
